@@ -1,0 +1,36 @@
+name: Shannon AI Pentest Workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Target URL or IP to scan'
+        required: true
+        default: 'https://example.com'
+
+jobs:
+  run-shannon:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js / Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Run Shannon Security Scan
+        run: |
+          echo "🛡️ Initializing Shannon AI Pentest on target: ${{ github.event.inputs.target_url }}"
+          # هنا كتحط الأوامر الخاصة بتشغيل Shannon اللي كاينين في السورس كود ديال الريبو
+          # python main.py --target "${{ github.event.inputs.target_url }}"
+          
+      - name: Send Notification to Discord Webhook
+        if: always()
+        uses: Ilshidur/action-discord@master
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        with:
+          args: "🚨 Shannon Scan completed for target: ${{ github.event.inputs.target_url }}"
