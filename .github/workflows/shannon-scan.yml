@@ -31,6 +31,6 @@ jobs:
         if: always()
         uses: Ilshidur/action-discord@master
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_URL }}
+         DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         with:
           args: "🚨 Shannon Scan completed for target: ${{ github.event.inputs.target_url }}"
