@@ -32,5 +32,6 @@ jobs:
         uses: Ilshidur/action-discord@master
         env:
          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          # le'ts goo
         with:
           args: "🚨 Shannon Scan completed for target: ${{ github.event.inputs.target_url }}"
